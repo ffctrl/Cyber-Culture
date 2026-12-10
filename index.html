@@ -11,9 +11,9 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--outer);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
 .page{width:min(100% - 48px,1160px);margin:34px auto;background:var(--paper);min-height:100vh;overflow:hidden;box-shadow:0 10px 45px #5b503015}
 nav{height:74px;padding:0 7.8%;display:flex;align-items:center;justify-content:space-between;font-size:12px;position:relative;z-index:2}
-.navlinks{display:flex;gap:22px;align-items:center}.navlinks a,.rightlinks a{color:inherit;text-decoration:none;opacity:.8}.navlinks a:hover,.rightlinks a:hover{opacity:1}
+.navlinks{display:flex;gap:22px;align-items:center}.brand{position:absolute;left:50%;transform:translateX(-50%);font-weight:800;font-size:16px;letter-spacing:-.7px;text-decoration:none;color:var(--ink);white-space:nowrap}.navlinks a,.rightlinks a{color:inherit;text-decoration:none;opacity:.8}.navlinks a:hover,.rightlinks a:hover{opacity:1}
 
-.rightlinks{display:flex;gap:20px;align-items:center}.pill{display:inline-flex;align-items:center;gap:14px;background:#171714;color:white!important;border:0;border-radius:30px;padding:11px 17px;font:600 11px inherit;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}.pill:hover{transform:translateY(-2px);background:#3b4035}.arrow{width:20px;height:20px;border-radius:50%;background:#ffffff24;display:grid;place-items:center;font-size:13px}
+.rightlinks{display:flex;gap:20px;align-items:center}.pill{display:inline-flex;align-items:center;gap:14px;background:#171714;color:white!important;border:0;border-radius:30px;padding:11px 17px;width:max-content;font:600 11px inherit;white-space:nowrap;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}.pill:hover{transform:translateY(-2px);background:#3b4035}.arrow{width:20px;height:20px;border-radius:50%;background:#ffffff24;display:grid;place-items:center;font-size:13px}
 .menu{display:none;background:none;border:0;font-size:22px}.mobile-nav{display:none}
 .hero{text-align:center;padding:64px 6% 0}.eyebrow{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#8c887d;margin-bottom:18px}
 h1{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:clamp(35px,5vw,57px);line-height:1.02;letter-spacing:-1.8px;margin:0 auto 2px}
@@ -43,6 +43,20 @@ section{padding:55px 9% 72px}.section-head{text-align:center;max-width:590px;mar
 @media(max-width:950px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.feature{grid-column:span 1}.feature:nth-child(4),.feature:nth-child(5){grid-column:auto}}
 @media(max-width:760px){.feature-grid{grid-template-columns:1fr}.feature{grid-column:1}.feature-image{height:190px}.feature-copy{padding:17px 18px 19px}}
 
+.impact-section{padding-top:68px;padding-bottom:78px}
+.impact-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.impact-card{border-radius:20px;overflow:hidden;padding:26px 25px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;background:#eee6d8}
+.impact-card:nth-child(1){grid-column:span 3;background:#5b6b52;color:#fff;min-height:225px}
+.impact-card:nth-child(2){grid-column:span 3;background:#eae3d6}
+.impact-card:nth-child(3){grid-column:span 2;background:#d9a9a8;color:#fff}
+.impact-card:nth-child(4){grid-column:span 2;background:#e5e9df}
+.impact-card:nth-child(5){grid-column:span 2;background:#c3b49d}
+.impact-tag{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;opacity:.72}
+.impact-card h3{font-size:19px;line-height:1.2;letter-spacing:-.6px;margin:20px 0 9px}
+.impact-card p{font-size:11px;line-height:1.75;margin:0;max-width:440px;opacity:.84}
+.impact-card .impact-index{font-family:"Playfair Display",serif;font-size:28px;opacity:.65}
+@media(max-width:950px){.impact-card:nth-child(n){grid-column:span 3}}
+@media(max-width:760px){.brand{font-size:14px}.impact-grid{grid-template-columns:1fr}.impact-card:nth-child(n){grid-column:1;min-height:165px}.impact-card:nth-child(1){min-height:190px}}
 .principles{background:#eae3d6;padding-top:65px;padding-bottom:70px}
 .principle-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .principle{background:#fbf7ed;border-radius:18px;padding:22px;display:flex;gap:15px;align-items:flex-start}
@@ -70,6 +84,7 @@ footer a{color:inherit;text-decoration:none}
 <nav aria-label="Navigasi utama">
 <div class="navlinks"><a href="#materi">Materi</a><a href="#fitur">Topik</a><a href="#dampak">Dampak</a><a href="#panduan">Panduan</a></div>
 
+<a class="brand" href="#top" aria-label="Cyber Ethics, kembali ke atas">Cyber Ethics</a>
 <div class="rightlinks"><a href="#tentang">Tentang</a><a href="#panduan">Prinsip</a><a class="pill" href="#materi">Mulai belajar <span class="arrow">↗</span></a></div>
 <button class="menu" id="menuBtn" aria-label="Buka menu" aria-expanded="false">☰</button>
 <div class="mobile-nav" id="mobileNav"><a href="#materi">Materi</a><a href="#fitur">Topik</a><a href="#dampak">Dampak</a><a href="#panduan">Panduan</a><a href="#tentang">Tentang</a></div>
@@ -107,6 +122,18 @@ footer a{color:inherit;text-decoration:none}
 <article class="feature"><img class="feature-image" src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=900&auto=format&fit=crop&q=85" alt="Informasi dan keamanan di internet"><div class="feature-copy"><span class="feature-number">04</span><h3>Viral ≠ Always True</h3><p>Misinformasi adalah informasi keliru yang tersebar, baik disengaja maupun tidak. Judul clickbait memakai kata-kata sensasional agar orang mengeklik, sementara attention economy membuat platform dan pembuat konten bersaing merebut waktu serta perhatian pengguna. Akibatnya, konten yang mengejutkan bisa lebih cepat viral daripada informasi yang akurat. Sebelum membagikan, baca isi lengkap, cek tanggal dan sumber asli, bandingkan dengan sumber tepercaya, serta jangan ikut menyebarkan klaim yang belum terbukti.</p></div></article>
 <article class="feature"><img class="feature-image" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&auto=format&fit=crop&q=85" alt="Komunikasi dan interaksi daring"><div class="feature-copy"><span class="feature-number">05</span><h3>Digital Citizenship</h3><p>Cyberbullying adalah tindakan merendahkan, mengancam, mempermalukan, atau mengucilkan seseorang melalui media digital, termasuk komentar, pesan, dan unggahan. Jangan ikut menertawakan atau meneruskan konten yang menyerang korban; simpan bukti seperlunya, blokir, laporkan, dan cari bantuan orang tepercaya. Jejak digital adalah rekam aktivitas online yang dapat tersimpan dan tersebar kembali. Digital citizenship berarti berpartisipasi secara kritis, aman, inklusif, dan bertanggung jawab di komunitas digital.</p></div></article>
 </div>
+</section>
+
+
+<section class="impact-section" id="dampak">
+  <div class="section-head"><div class="eyebrow">Why it matters</div><h2>The Real Impact of Cyber Ethics</h2><p>Etika digital bukan hanya teori. Cara kita berinteraksi di internet memengaruhi keamanan, hubungan sosial, reputasi, dan kualitas informasi yang diterima banyak orang.</p></div>
+  <div class="impact-grid">
+    <article class="impact-card"><span class="impact-tag">Dampak positif · 01</span><div><h3>Ruang digital yang aman dan nyaman</h3><p>Sikap saling menghormati menekan cyberbullying, ujaran kebencian, dan intimidasi. Pengguna lebih berani berdiskusi, belajar, serta berpartisipasi tanpa takut direndahkan.</p></div><span class="impact-index">01</span></article>
+    <article class="impact-card"><span class="impact-tag">Dampak positif · 02</span><div><h3>Privasi dan kepercayaan terjaga</h3><p>Persetujuan sebelum membagikan konten dan kebiasaan melindungi data pribadi mengurangi risiko doxing, penyalahgunaan identitas, serta konflik antarpengguna.</p></div><span class="impact-index">02</span></article>
+    <article class="impact-card"><span class="impact-tag">Dampak positif · 03</span><div><h3>Informasi lebih berkualitas</h3><p>Memeriksa fakta, mencantumkan sumber, dan transparan saat memakai AI membantu mengurangi misinformasi serta menjaga penghargaan terhadap karya orang lain.</p></div><span class="impact-index">03</span></article>
+    <article class="impact-card"><span class="impact-tag">Jika diabaikan · 04</span><div><h3>Kerugian sosial dan emosional</h3><p>Cyberbullying dan ujaran kebencian dapat memicu stres, rasa takut, isolasi sosial, serta membuat korban kehilangan rasa aman di ruang digital.</p></div><span class="impact-index">04</span></article>
+    <article class="impact-card"><span class="impact-tag">Jika diabaikan · 05</span><div><h3>Risiko jangka panjang</h3><p>Kebocoran data, deepfake, dan jejak digital yang buruk dapat merusak reputasi, memicu penipuan, dan menurunkan kepercayaan pada informasi maupun komunitas online.</p></div><span class="impact-index">05</span></article>
+  </div>
 </section>
 
 <section class="principles" id="panduan">
